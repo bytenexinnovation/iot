@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bytenex Innovation | Industrial Automation & ELV Solutions</title>
+
+    <meta name="description"
+        content="Industrial Automation, BMS, ELV and IoT Solutions">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f8fafc;
+            color: #333;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, .08);
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1e40af;
+        }
+
+        nav a {
+            text-decoration: none;
+        }
+
+        .nav-btn,
+        .order-btn {
+            padding: 12px 22px;
+            border-radius: 30px;
+            margin: 5px;
+            color: #fff;
+            display: inline-block;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .nav-btn {
+            background: #06b6d4;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            opacity: .9;
+        }
+
+        .customer-btn {
+            background: #1e40af;
+        }
+
+        .order-btn {
+            background: linear-gradient(45deg, #ff9800, #ff5722);
+        }
+
+        .order-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ================= MENU ================= */
+
+        .menu-toggle {
+            background: #1e40af;
+            color: #fff;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        #mobileMenu {
+            display: none;
+            position: absolute;
+            top: 90px;
+            right: 30px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+            z-index: 999;
+            min-width: 200px;
+        }
+
+        #mobileMenu.show {
+            display: block;
+        }
+
+        #mobileMenu a {
+            display: block;
+            margin: 8px 0;
+            text-align: center;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: #eaf8ff;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .hero > p {
+            font-size: 20px;
+            color: #1e40af;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: 30px auto;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        /* ================= SECTION TITLE ================= */
+
+        .section-title {
+            text-align: center;
+            color: #0f172a;
+            margin-top: 50px;
+            font-size: 32px;
+        }
+
+        /* ================= GRID ================= */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+            text-align: center;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+        }
+
+        .card h2 {
+            color: #1e40af;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .card h3 {
+            margin-top: 10px;
+            color: #0f172a;
+        }
+
+        /* ================= SERVICES ================= */
+
+        .service-icon {
+            font-size: 50px;
+            color: #1e40af;
+            margin-bottom: 15px;
+        }
+
+        /* ================= CLIENTS ================= */
+
+        .clients {
+            background: #071330;
+            color: #fff;
+            padding: 70px 0;
+            margin-top: 60px;
+            overflow: hidden;
+        }
+
+        .clients h2 {
+            text-align: center;
+            font-size: 32px;
+            margin: 0 0 45px;
+        }
+
+        .client-slider {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .client-track {
+            display: flex;
+            width: max-content;
+            gap: 30px;
+            animation: clientSlide 30s linear infinite;
+        }
+
+        .client {
+            background: #fff;
+            border-radius: 25px;
+
+            width: 220px;
+            height: 160px;
+
+            flex: 0 0 220px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .20);
+
+            transition: .3s;
+        }
+
+        .client:hover {
+            transform: scale(1.05);
+        }
+
+        .client img {
+            width: 100%;
+            max-width: 180px;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        /* Infinite automatic animation */
+
+        @keyframes clientSlide {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(calc(-50% - 15px));
+            }
+        }
+
+        /* Pause when mouse is over slider */
+
+        .client-slider:hover .client-track {
+            animation-play-state: paused;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f8fafc, #eaf8ff);
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            margin-bottom: 45px;
+            color: #0f172a;
+            font-size: 32px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .contact-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+            transition: .3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-circle {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .phone {
+            background: #dbeafe;
+        }
+
+        .email {
+            background: #dcfce7;
+        }
+
+        .location {
+            background: #fee2e2;
+        }
+
+        .icon-circle i {
+            font-size: 35px;
+        }
+
+        .phone i {
+            color: #1e40af;
+        }
+
+        .email i {
+            color: #16a34a;
+        }
+
+        .location i {
+            color: #dc2626;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+            background: #000;
+            color: #888;
+            padding: 20px;
+        }
+
+        /* ================= WHATSAPP ================= */
+
+        .whatsapp {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+
+            background: #25D366;
+            color: #fff;
+
+            width: 55px;
+            height: 55px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-decoration: none;
+
+            font-size: 25px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .25);
+
+            z-index: 2000;
+
+            transition: .3s;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero > p {
+                font-size: 17px;
+            }
+
+            .hero-content {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            .clients {
+                padding: 55px 0;
+            }
+
+            .clients h2 {
+                font-size: 27px;
+                margin-bottom: 30px;
+            }
+
+            .client {
+                width: 180px;
+                height: 130px;
+                flex: 0 0 180px;
+            }
+
+            .client img {
+                max-width: 145px;
+                max-height: 80px;
+            }
+
+            .client-track {
+                gap: 20px;
+                animation-duration: 25s;
+            }
+
+            .contact-section {
+                padding: 60px 20px;
+            }
+        }
+
+        /* ================= SMALL MOBILE ================= */
+
+        @media (max-width: 480px) {
+
+            header {
+                padding: 12px 20px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .menu-toggle {
+                width: 45px;
+                height: 45px;
+            }
+
+            #mobileMenu {
+                right: 15px;
+                top: 75px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .grid {
+                padding: 15px;
+            }
+
+            .client {
+                width: 160px;
+                height: 115px;
+                flex: 0 0 160px;
+            }
+
+            .client img {
+                max-width: 130px;
+                max-height: 70px;
+            }
+
+            .client-track {
+                animation-duration: 22s;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo-wrap">
+
+            <img src="DOC-20260410-WA0001.jpg"
+                 class="logo"
+                 alt="Bytenex Innovation Logo">
+
+            <div class="brand">
+                Bytenex Innovation
+            </div>
+
+        </div>
+
+        <button class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="mobileMenu">
+
+            <a href="index.html" class="nav-btn">
+                Home
+            </a>
+
+            <a href="about.html" class="nav-btn">
+                About
+            </a>
+
+            <a href="product.html" class="nav-btn">
+                Products
+            </a>
+
+            <a href="manufacturer.html" class="nav-btn">
+                Manufacturing
+            </a>
+
+            <a href="buy.html" class="order-btn">
+                New Order
+            </a>
+
+            <a href="customer-portal.html"
+               class="nav-btn customer-btn">
+                Customer Portal
+            </a>
+
+            <a href="contact.html" class="nav-btn">
+                Contact
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MENU SCRIPT ================= -->
+
+    <script>
+        function toggleMenu() {
+            document
+                .getElementById("mobileMenu")
+                .classList.toggle("show");
+        }
+    </script>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <h1>
+            Engineering The Future Of Smart Industries
+        </h1>
+
+        <p>
+            <strong>
+                Industrial Automation, BMS, ELV and IoT Solutions
+            </strong>
+        </p>
+
+        <div class="hero-content">
+
+            <p>
+                We deliver intelligent engineering solutions that
+                bridge the gap between traditional infrastructure
+                and the connected technologies of tomorrow.
+            </p>
+
+            <p>
+                Our integrated approach enables centralized
+                monitoring, intelligent control, energy optimization,
+                asset management, and enhanced operational visibility
+                across critical facilities.
+            </p>
+
+            <p>
+                We partner with our clients to understand their
+                unique challenges and deliver customized solutions
+                that improve productivity, ensure regulatory
+                compliance, and support long-term business growth.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+
+    <h2 class="section-title">
+        Our Achievements
+    </h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>20+</h2>
+            <p>Projects Executed</p>
+        </div>
+
+        <div class="card">
+            <h2>30+</h2>
+            <p>Satisfied Clients</p>
+        </div>
+
+        <div class="card">
+            <h2>24/7</h2>
+            <p>Support Available</p>
+        </div>
+
+        <div class="card">
+            <h2>15+</h2>
+            <p>Industries Served</p>
+        </div>
+
+    </div>
+
+
+    <!-- ================= SERVICES ================= -->
+
+    <h2 class="section-title">
+        Our Services
+    </h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <i class="fas fa-industry service-icon"></i>
+            <h3>Industrial Automation</h3>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-cogs service-icon"></i>
+            <h3>Factory Automation</h3>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-desktop service-icon"></i>
+            <h3>PLC & SCADA Solutions</h3>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-building service-icon"></i>
+            <h3>BMS Solutions</h3>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-network-wired service-icon"></i>
+            <h3>ELV Systems</h3>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-microchip service-icon"></i>
+            <h3>IoT Solutions</h3>
+        </div>
+
+    </div>
+
+
+    <!-- ================= CLIENTS ================= -->
+
+    <section class="clients">
+
+        <h2>
+            Our Valued Clients
+        </h2>
+
+        <div class="client-slider">
+
+            <div class="client-track">
+
+                <!-- CLIENT 1 -->
+
+                <div class="client">
+                    <img src="gspc.JPG"
+                         alt="GSPC Pipavav Power">
+                </div>
+
+                <!-- CLIENT 2 -->
+
+                <div class="client">
+                    <img src="tELUS.JPG"
+                         alt="TELUS Digital">
+                </div>
+
+                <!-- CLIENT 3 -->
+
+                <div class="client">
+                    <img src="jll_l.JPG"
+                         alt="JLL">
+                </div>
+
+                <!-- CLIENT 4 -->
+
+                <div class="client">
+                    <img src="padam.JPG"
+                         alt="Padam Interior">
+                </div>
+
+                <!-- CLIENT 5 -->
+
+                <div class="client">
+                    <img src="ilfs.JPG"
+                         alt="IL&FS">
+                </div>
+
+                <!-- CLIENT 6 -->
+
+                <div class="client">
+                    <img src="indiaix.JPG"
+                         alt="India-IX">
+                </div>
+
+                <!-- CLIENT 7 -->
+
+                <div class="client">
+                    <img src="vistra.JPG"
+                         alt="Vistra">
+                </div>
+
+
+                <!-- ================= DUPLICATE CLIENTS ================= -->
+                <!-- FOR SEAMLESS INFINITE SLIDER -->
+
+
+                <!-- DUPLICATE CLIENT 1 -->
+
+                <div class="client">
+                    <img src="gspc.JPG"
+                         alt="GSPC Pipavav Power">
+                </div>
+
+                <!-- DUPLICATE CLIENT 2 -->
+
+                <div class="client">
+                    <img src="tELUS.JPG"
+                         alt="TELUS Digital">
+                </div>
+
+                <!-- DUPLICATE CLIENT 3 -->
+
+                <div class="client">
+                    <img src="jll_l.JPG"
+                         alt="JLL">
+                </div>
+
+                <!-- DUPLICATE CLIENT 4 -->
+
+                <div class="client">
+                    <img src="padam.JPG"
+                         alt="Padam Interior">
+                </div>
+
+                <!-- DUPLICATE CLIENT 5 -->
+
+                <div class="client">
+                    <img src="ilfs.JPG"
+                         alt="IL&FS">
+                </div>
+
+                <!-- DUPLICATE CLIENT 6 -->
+
+                <div class="client">
+                    <img src="indiaix.JPG"
+                         alt="India-IX">
+                </div>
+
+                <!-- DUPLICATE CLIENT 7 -->
+
+                <div class="client">
+                    <img src="vistra.JPG"
+                         alt="Vistra">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="contact-section">
+
+        <h2>
+            Contact Us
+        </h2>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+
+                <div class="icon-circle phone">
+                    <i class="fas fa-phone-volume"></i>
+                </div>
+
+                <h3>
+                    Call Us
+                </h3>
+
+                <p>
+                    +91 0000000000
+                </p>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <div class="icon-circle email">
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <h3>
+                    Email Us
+                </h3>
+
+                <p>
+                    info@bytenexinnovation.in
+                </p>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <div class="icon-circle location">
+                    <i class="fas fa-location-dot"></i>
+                </div>
+
+                <h3>
+                    Visit Us
+                </h3>
+
+                <p>
+                    Sector 25, GIDC, Gandhinagar,
+                    Gujarat, India
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <div class="footer">
+
+        © 2026 Bytenex Innovation.
+        All Rights Reserved.
+
+    </div>
+
+
+    <!-- ================= WHATSAPP ================= -->
+
+    <a class="whatsapp"
+       href="https://wa.me/91000000000"
+       target="_blank"
+       aria-label="WhatsApp">
+
+        <i class="fab fa-whatsapp"></i>
+
+    </a>
+
+</body>
+
+</html>
